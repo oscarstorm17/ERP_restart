@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #4e73df, #1cc88a);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    h1 {
+        position: absolute;
+        top: 80px;
+        color: white;
+        text-align: center;
+        width: 100%;
+        font-weight: 600;
+    }
+	.error{
+		background: #ffffff;
+		width: 320px;
+		border-radius: 10px;
+		display: flex;
+		flex-direction: column;;
+		text-align: center;
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+    form {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        width: 320px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    input {
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+        border-color: #4e73df;
+        outline: none;
+    }
+
+    button {
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #4e73df;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+        background-color: #2e59d9;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+</style>
+    
+</head>
+<body>
+    <h1>Login Page</h1>
+    <div class = "error" th:if="${param.error}" style="color:red;">
+    	Invalid username or password
+	</div>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required/>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required/>
+
+        <button type="submit">Login</button>
+    </form>
+    
+    <!-- Display error message if exists -->
+    
+</body> 
+</html>
